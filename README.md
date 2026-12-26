@@ -1,6 +1,6 @@
 # ▶️ TizenTube
 
-**TizenTube** is an unofficial Vega OS wrapper for [TizenTube](https://github.com/reisxd/TizenTube), enhancing your favourite streaming websites viewing experience by removing ads and adding support for SponsorBlock.
+**TizenTubeVegaOS** is an unofficial Vega OS wrapper for [TizenTube](https://github.com/reisxd/TizenTube), enhancing your favourite streaming websites viewing experience by removing ads and adding support for SponsorBlock.
 
 ## 📋 Credit
 
