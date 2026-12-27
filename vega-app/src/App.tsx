@@ -49,7 +49,7 @@ export const App = () => {
         mediaPlaybackRequiresUserAction={false}
         mixedContentMode="compatibility"
         // thirdPartyCookiesEnabled
-        userAgent="Mozilla/5.0 (SMART-TV; LINUX; Tizen 6.5) AppleWebKit/537.36 (KHTML, like Gecko) 85.0.4183.93/6.5 TV Safari/537.36"
+        userAgent="Mozilla/5.0 (LINUX) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, Amazon_ATV_mt8696_2020/1 (Amazon, AFTKA, Wireless)"
         source={{
           // headers: {},
           uri: "https://www.youtube.com/tv",
