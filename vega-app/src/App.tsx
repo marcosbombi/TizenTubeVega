@@ -58,7 +58,7 @@ export const App = () => {
           console.info('Page loading completed...');
           // Hide the splash screen
           hideSplashScreenCallback();
-          injectTizenTube();
+          // injectTizenTube();
         }}
         onLoadStart={(_event: WebViewNavigationEvent) => {
           console.info('Page loading started...');
