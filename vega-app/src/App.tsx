@@ -16,7 +16,6 @@ import {TIZENTUBE_SCRIPT} from './tizenTubeScript';
 
 export const App = () => {
   const webRef = useRef<any>(null);
-  const loadCount = useRef(0);
   const injectTizenTube = () => {
     const label = (expr: string) =>
       "var d=document.getElementById('ttd')||document.body.appendChild(document.createElement('div'));d.id='ttd';d.style.cssText='position:fixed;top:40px;left:40px;z-index:2147483647;background:red;color:white;font-size:24px';d.textContent=" + expr + ";";
@@ -59,13 +58,6 @@ export const App = () => {
           console.info('Page loading completed...');
           // Hide the splash screen
           hideSplashScreenCallback();
-          // TEMPORARY: count page loads on screen
-          loadCount.current += 1;
-          webRef.current?.injectJavaScript(
-            "var n=document.getElementById('ttn')||document.body.appendChild(document.createElement('div'));n.id='ttn';n.style.cssText='position:fixed;top:40px;right:40px;z-index:2147483647;background:blue;color:white;font-size:24px';n.textContent='onLoad: " +
-              loadCount.current +
-              "'; true;",
-          );
           injectTizenTube();
         }}
         onLoadStart={(_event: WebViewNavigationEvent) => {
