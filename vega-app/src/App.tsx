@@ -1,7 +1,7 @@
 import {WebView} from '@amazon-devices/webview';
 import * as React from 'react';
-import {useRef, useState} from 'react';
-import {View, StyleSheet, Text} from 'react-native';
+import {useRef} from 'react';
+import {View, StyleSheet} from 'react-native';
 import {
   useHideSplashScreenCallback,
   usePreventHideSplashScreen,
@@ -13,15 +13,11 @@ import {
   WebViewNavigationEvent,
 } from '@amazon-devices/webview/dist/types/WebViewTypes';
 import {TIZENTUBE_SCRIPT} from './tizenTubeScript';
-import {TIZENTUBE_SCRIPT} from './bundledTizenTube';
 
 export const App = () => {
   const webRef = useRef<any>(null);
   const loadCount = useRef(0);
-  const injectedRef = useRef<boolean>(false);
-  const [onLoadCount, setOnLoadCount] = useState<number>(0);
-
-  const injectTizenTube = (url: string) => {
+  const injectTizenTube = () => {
     const label = (expr: string) =>
       "var d=document.getElementById('ttd')||document.body.appendChild(document.createElement('div'));d.id='ttd';d.style.cssText='position:fixed;top:40px;left:40px;z-index:2147483647;background:red;color:white;font-size:24px';d.textContent=" + expr + ";";
     const run = (js: string) => webRef.current?.injectJavaScript(js + ' true;');
