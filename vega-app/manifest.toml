@@ -59,12 +59,12 @@ id = "com.amazon.audio.control"
 id = "com.amazon.kepler.ucc.publisher"
 
 # Uncomment below section to enable encrypted media playback (DRM content)
-# [[wants.service]]
-# id = "com.amazon.drm.key"
-# [[wants.service]]
-# id = "com.amazon.drm.crypto"
-# [[needs.privilege]]
-# id = "com.amazon.privilege.security.file-sharing"
+[[wants.service]]
+id = "com.amazon.drm.key"
+[[wants.service]]
+id = "com.amazon.drm.crypto"
+[[needs.privilege]]
+id = "com.amazon.privilege.security.file-sharing"
 
 # Enable Group-IPC to access media services
 [[wants.service]]
