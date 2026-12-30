@@ -39,6 +39,29 @@ export const App = () => {
   return (
     <View style={styles.container}>
       <WebView
+        onMessage={(event: any) => {
+          let msg: any;
+          try {
+            msg = JSON.parse(event.nativeEvent.data);
+          } catch {
+            return;
+          }
+          const {sb, url} = msg || {};
+          if (
+            typeof sb !== 'number' ||
+            typeof url !== 'string' ||
+            !url.startsWith('https://sponsor.ajay.app/api/')
+          ) {
+            return;
+          }
+          const reply = (status: number, body: string) =>
+            webRef.current?.injectJavaScript(
+              `window.__sbReply&&window.__sbReply(${sb},${status},${JSON.stringify(body)});true;`,
+            );
+          fetch(url)
+            .then(r => r.text().then(body => reply(r.status, body)))
+            .catch(() => reply(0, ''));
+        }}
         ref={webRef}
         style={styles.webview}
         allowSystemKeyEvents
@@ -58,6 +81,20 @@ export const App = () => {
           console.info('Page loading completed...');
           // Hide the splash screen
           hideSplashScreenCallback();
+          webRef.current?.injectJavaScript(String.raw`(function(){
+            if(window.__sbShim)return;window.__sbShim=1;
+            var real=window.fetch,wait={},n=0;
+            window.__sbReply=function(id,status,body){
+              var w=wait[id];if(!w)return;delete wait[id];
+              if(status)w.ok(new Response(body,{status:status}));else w.fail(new TypeError('SponsorBlock request failed'));
+            };
+            window.fetch=function(input,init){
+              if(typeof input==='string'&&input.indexOf('https://sponsor.ajay.app/api/')===0&&(!init||!init.method||init.method==='GET')){
+                return new Promise(function(ok,fail){var id=++n;wait[id]={ok:ok,fail:fail};window.ReactNativeWebView.postMessage(JSON.stringify({sb:id,url:input}));});
+              }
+              return real.apply(this,arguments);
+            };
+          })();true;`);
           injectTizenTube();
         }}
         onLoadStart={(_event: WebViewNavigationEvent) => {
