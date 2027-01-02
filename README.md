@@ -5,7 +5,6 @@ An unofficial Vega OS wrapper for [TizenTube](https://github.com/reisxd/TizenTub
 ## ✨ Features
 
 - Ad blocking and SponsorBlock
-- YouTube's TV interface with full animations
 - TizenTube 1.15.2 built into the app
 
 ## 🔧 How it works
@@ -21,7 +20,6 @@ A WebView loads `youtube.com/tv`, identifies itself as Cobalt and injects the bu
 ## ⚠️ Known issues
 
 - On Vega 2.1, sideloaded apps may not show on the Home screen. Open them from **Settings > Applications > Manage Installed Applications**.
-- Animations may disappear after switching YouTube accounts.
 - The Gemini button is hidden by default. Turn it on in TizenTube Settings.
 
 ## 🏗️ Building
