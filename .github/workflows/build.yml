@@ -6,6 +6,8 @@ jobs:
     container: mobiledevops/vega-sdk-image:2.0.15159
     steps:
       - uses: actions/checkout@v4
+      - if: github.ref_type == 'tag'
+        run: sed -i "s/^version = .*/version = \"${GITHUB_REF_NAME#v}\"/" vega-app/manifest.toml
       - run: vega-build
         working-directory: vega-app
       - uses: actions/upload-artifact@v4
