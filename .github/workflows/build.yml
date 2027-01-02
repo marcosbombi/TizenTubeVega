@@ -11,7 +11,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: vpkg
-          path: 'vega-app/build/**/*.vpkg'
+          path: 'vega-app/build/*-release/*.vpkg'
           if-no-files-found: error
 
   release:
@@ -27,28 +27,4 @@ jobs:
       - name: Create Release
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || format('build-{0}', github.sha) }}
-          RELEASE_TITLE: ${{ github.ref_type == 'tag' && github.ref_name || format('Build {0}', github.sha) }}
-        run: |
-          mapfile -d '' packages < <(find . -type f -name '*.vpkg' -print0)
-          if [ "${#packages[@]}" -eq 0 ]; then
-            echo "No .vpkg files were downloaded" >&2
-            exit 1
-          fi
-
-          mkdir -p release-assets
-          assets=()
-          for package in "${packages[@]}"; do
-            relative="${package#./}"
-            suffix="$(printf '%s' "$relative" | sha256sum | cut -c1-12)"
-            filename="${package##*/}"
-            asset="release-assets/${filename%.vpkg}-${suffix}.vpkg"
-            cp "$package" "$asset"
-            assets+=("$asset")
-          done
-
-          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$RELEASE_TAG" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --clobber
-          else
-            gh release create "$RELEASE_TAG" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --generate-notes --title "$RELEASE_TITLE"
-          fi
+        run: gh release create "$GITHUB_REF_NAME" */*.vpkg --repo "$GITHUB_REPOSITORY" --generate-notes
